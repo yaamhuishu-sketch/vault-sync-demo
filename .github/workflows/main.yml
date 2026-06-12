@@ -1,0 +1,17 @@
+name: Vault Secret Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Read Secret
+        env:
+          USERNAME: ${{ secrets.VAULT_KV_E10A3A15_DEMO_USERNAME }}
+          PASSWORD: ${{ secrets.VAULT_KV_E10A3A15_DEMO_PASSWORD }}
+        run: |
+          echo "Username = $USERNAME"
+          echo "Password Length = ${#PASSWORD}"
